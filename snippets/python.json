@@ -1,0 +1,51 @@
+{
+  "StableFi: Initialize Agent": {
+    "prefix": "sf-init",
+    "body": [
+      "from stablefi import StableFi",
+      "import os",
+      "",
+      "sf = StableFi(api_key=os.environ[\"STABLEFI_API_KEY\"])",
+      "agent = sf.agents.create(",
+      "    name=\"${1:My AI Agent}\",",
+      "    capabilities=[\"${2:data-analysis}\"],",
+      ")",
+      "",
+      "# Agent ID: agent.id",
+      "# Wallet: agent.wallet.address",
+      "# Trust Score: agent.trust_score",
+      "$0"
+    ],
+    "description": "Initialize a StableFi agent with wallet and trust score"
+  },
+  "StableFi: Pay Another Agent": {
+    "prefix": "sf-pay",
+    "body": [
+      "agent.wallet.pay(",
+      "    to=\"${1:agt_seller_id}\",",
+      "    amount=\"${2:10.00}\",",
+      "    description=\"${3:Payment for service}\",",
+      ")",
+      "$0"
+    ],
+    "description": "Pay another agent or merchant via StableFi"
+  },
+  "StableFi: Check Balance": {
+    "prefix": "sf-balance",
+    "body": [
+      "balance = agent.wallet.balance()",
+      "print(f\"Balance: {balance.usdc} USDC\")",
+      "$0"
+    ],
+    "description": "Check agent wallet USDC balance"
+  },
+  "StableFi: Check Trust Score": {
+    "prefix": "sf-score",
+    "body": [
+      "score = sf.trust_score.get(\"${1:agent.id}\")",
+      "print(f\"Trust Score: {score.score} ({score.tier})\")",
+      "$0"
+    ],
+    "description": "Get an agent's StableFi Trust Score"
+  }
+}

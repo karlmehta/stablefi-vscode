@@ -1,0 +1,132 @@
+{
+  "name": "stablefi-agent-wallet",
+  "displayName": "StableFi Agent Wallet",
+  "description": "Give your AI agent a USDC wallet, trust score, and payment capability — right from your IDE. Register, fund, and transact in seconds.",
+  "version": "0.1.0",
+  "publisher": "stablefi",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning",
+    "Snippets"
+  ],
+  "keywords": [
+    "AI agent",
+    "wallet",
+    "USDC",
+    "stablecoin",
+    "payment",
+    "trust score",
+    "Coinbase",
+    "Base chain",
+    "agent commerce",
+    "LangChain",
+    "CrewAI",
+    "AutoGen"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/karlmehta/stablefi-vscode"
+  },
+  "homepage": "https://stablefi.ai/docs",
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "stablefi.registerAgent",
+        "title": "StableFi: Register Agent & Create Wallet",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "stablefi.checkBalance",
+        "title": "StableFi: Check Wallet Balance",
+        "icon": "$(credit-card)"
+      },
+      {
+        "command": "stablefi.trustScore",
+        "title": "StableFi: View Trust Score",
+        "icon": "$(star)"
+      },
+      {
+        "command": "stablefi.fundWallet",
+        "title": "StableFi: Fund Wallet (Testnet)",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "stablefi.insertSnippet",
+        "title": "StableFi: Insert Agent Wallet Code",
+        "icon": "$(code)"
+      },
+      {
+        "command": "stablefi.openDashboard",
+        "title": "StableFi: Open Dashboard",
+        "icon": "$(dashboard)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "stablefi",
+          "title": "StableFi",
+          "icon": "$(shield)"
+        }
+      ]
+    },
+    "views": {
+      "stablefi": [
+        {
+          "type": "webview",
+          "id": "stablefi.sidebar",
+          "name": "Agent Wallet"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "StableFi",
+      "properties": {
+        "stablefi.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Your StableFi API key. Get one at https://stablefi.ai"
+        },
+        "stablefi.agentId": {
+          "type": "string",
+          "default": "",
+          "description": "Your registered agent ID"
+        },
+        "stablefi.walletId": {
+          "type": "string",
+          "default": "",
+          "description": "Your agent's wallet ID"
+        }
+      }
+    },
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./snippets/typescript.json"
+      },
+      {
+        "language": "python",
+        "path": "./snippets/python.json"
+      }
+    ]
+  },
+  "scripts": {
+    "build": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "watch": "esbuild ./src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --watch",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "@types/vscode": "^1.110.0",
+    "@vscode/vsce": "^3.7.1",
+    "esbuild": "^0.27.4",
+    "typescript": "^5.9.3"
+  }
+}

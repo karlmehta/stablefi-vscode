@@ -1,0 +1,50 @@
+{
+  "StableFi: Initialize Agent": {
+    "prefix": "sf-init",
+    "body": [
+      "import { StableFi } from '@stablefi/sdk';",
+      "",
+      "const sf = new StableFi({ apiKey: process.env.STABLEFI_API_KEY! });",
+      "const agent = await sf.agents.create({",
+      "  name: '${1:My AI Agent}',",
+      "  capabilities: ['${2:data-analysis}'],",
+      "});",
+      "",
+      "// Agent ID: ${agent.id}",
+      "// Wallet: ${agent.wallet.address}",
+      "// Trust Score: ${agent.trustScore}",
+      "$0"
+    ],
+    "description": "Initialize a StableFi agent with wallet and trust score"
+  },
+  "StableFi: Pay Another Agent": {
+    "prefix": "sf-pay",
+    "body": [
+      "await agent.wallet.pay({",
+      "  to: '${1:agt_seller_id}',",
+      "  amount: '${2:10.00}',",
+      "  description: '${3:Payment for service}',",
+      "});",
+      "$0"
+    ],
+    "description": "Pay another agent or merchant via StableFi"
+  },
+  "StableFi: Check Balance": {
+    "prefix": "sf-balance",
+    "body": [
+      "const balance = await agent.wallet.balance();",
+      "console.log(`Balance: ${balance.usdc} USDC`);",
+      "$0"
+    ],
+    "description": "Check agent wallet USDC balance"
+  },
+  "StableFi: Check Trust Score": {
+    "prefix": "sf-score",
+    "body": [
+      "const score = await sf.trustScore.get('${1:agent.id}');",
+      "console.log(`Trust Score: ${score.score} (${score.tier})`);",
+      "$0"
+    ],
+    "description": "Get an agent's StableFi Trust Score"
+  }
+}
